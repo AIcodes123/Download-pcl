@@ -18,11 +18,14 @@ clear()
 
 print('正在下载...')
 
-for i in tqdm(range(14), desc='正在下载...'):
+for i in tqdm(range(24), desc='正在下载...'):
     for j in tqdm(range(1024), desc='正在写入二进制数据...', leave=False):
-        time.sleep(0.001)
+        time.sleep(0.00001)
 
-url = "https://developer2.lanrar.com/file/?BWNQbgw9BzYDClFpV2IFaQQ7UmpUW1cWUhlafAC6VvpQ81bkXbwH3Ae2VokA3FV0AWkCKV4wBjYDKgY3XS8HNQUrUH0MOAcjA3NRYVdqBWgEO1IIVGJXMVJoWm4AZFZiUGFWNF03B2YHZlYwAHJVMgEoAjpeMwYwAzMGMF05BzQFMlAhDCEHIwNoUTVXMwU2BGhSeFQ7V2BSelpsAGlWeFAzVjhdZgdlBzNWNQBkVWABPQI+XjQGNAM0BjBdYAdkBWZQNgxlB2cDYVE2VzoFMQQ8UmVUPVc0UmJaOABkVjZQflZ7XWkHIwd3VnUAJ1UxASkCbl5lBjkDMgY5XTIHMgUzUDUMdwcnAzxRaldmBWIEY1JmVDxXYlJtWm4AaFZkUGJWOV0wB30Hf1YmADJVOAEsAjpeMAYzAzMGOF0zBzIFN1A1DGYHYwNzUXJXcwVzBGNSZlQ8V2JSYlplAGhWZlBnVjBdNgd1ByRWaQAkVWkBagI2XjYGKgM1BjVdMAcoBTZQNgx/B2ADYlEpVyUFYAQxUiBUZVcKUjZaNwBhVmdQflYnXXQHKgchVmUAC1UhAToCOl4x&toolsdown"
-file_path = "下载PCL正式版程序/files/PCL 正式版 2.12.7.3.zip"
+url = 'https://developer2.lanrar.com/file/?CG5Ual5vVWQJAFBoADVSPlJtV29fUAJDVxxbfQe9Uv5Q8wCyWbgC2Qa3CtVWilZ3B28AK1M9ATEFLFtqXC5SYAgmVHlealVxCXlQYAA9Uj9SbVcNX2kCZFdtW28HY1JmUGEAYlkzAmMGZwpsViRWMQcuADhTPgE3BTVbbVw4UmEIP1QlXnNVcQliUDQAZFJhUj5XfV8wAjVXf1ttB25SfFAzAG5ZYgJgBjIKaVYyVmMHOwA8UzkBMwUyW21cYVIxCGtUMl43VTUJa1A3AG1SZlJqV2BfNgJhV2dbOQdjUjJQfgAtWW0CJgZ2CilWcVYyBy8AbFNoAT4FNFtkXDNSZwg+VDFeJVV1CTZQawAxUjVSNVdjXzcCN1doW2kHa1JnUGUAYFk1AngGfgp6VmRWOwcqADhTPQE0BTVbZVw0UmMIO1Q2XjVVOQl5UHMAJFIkUjVXY183AjdXZ1tkB29SYlBnAGZZMgJwBiUKNVZyVmoHbAA0UzsBLQUzW2hcMVJ9CDtUMl4tVTIJaFAoAHJSN1JnVyVfbgJfVzNbNgdmUmNQfgBxWXACLwYgCjlWXVYiBzwAOFM8&toolsdown'
+file_name = 'file.zip'
+response = requests.get(url)
+with open('PCL 正式版 2.12.7.3.zip', 'wb') as file:
+    file.write(response.content)
 
 print('下载完毕!')
